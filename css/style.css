@@ -1,0 +1,229 @@
+:root{
+  --bg-1: #071b16;           /* deep muted green */
+  --bg-2: #0b2f24;           /* slightly lighter */
+  --card: #0f3329;           /* card background */
+  --text: #dfeee6;           /* soft light text */
+  --muted: #9bbba6;          /* muted text */
+  --primary-green: #2aa86b;  /* badges (muted) */
+  --accent-orange: #c4763a;  /* softer orange accent */
+  --accent-orange-700: #a05a2a;
+  --danger: #c76b2a;         /* muted danger */
+  --radius: 12px;
+  --card-border: rgba(255,255,255,0.03);
+  --soft-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+/* Card / main container */
+main.card{
+  width:100%;
+  max-width:920px;
+  background: linear-gradient(180deg, rgb(22, 87, 0), rgba(0,0,0,0.06));
+  border-radius:var(--radius);
+  box-shadow: var(--soft-shadow);
+  padding:22px;
+  border: 1px solid var(--card-border);
+  color:var(--text);
+}
+
+/* Headings */
+h1{
+  margin:0 0 12px;
+  font-size:1.25rem;
+  font-weight:600;
+  color:var(--text);
+}
+p.lead{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+
+/* Form tweaks */
+form#todoForm .form-control{
+  border-radius:10px;
+  padding:10px 12px;
+  border-color: rgba(195, 255, 0, 0.399);
+  background: rgba(255,255,255,0.02);
+  color: var(--text);
+  box-shadow: none;
+}
+form#todoForm .form-control::placeholder{ color: rgba(139, 210, 163, 0.5) }
+form#todoForm .btn{
+  min-width:80px;
+  border-radius:10px;
+  background: linear-gradient(180deg, var(--accent-orange), var(--accent-orange-700));
+  border-color: rgba(0,0,0,0.08);
+  color: #0b0b0b;
+  font-weight:600;
+  box-shadow: 0 6px 18px rgba(173, 81, 11, 0.537);
+}
+form#todoForm .btn:hover{
+  background: var(--accent-orange-700);
+  transform: translateY(-1px);
+}
+
+/* Buttons contrast adjustments */
+.btn,
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent-orange), var(--accent-orange-700));
+  color: #000000;
+  border: 1px solid rgba(0,0,0,0.08);
+  transition: transform .06s ease, box-shadow .12s ease, background .08s ease;
+}
+
+/* outline-secondary -> low-contrast filled */
+.btn-outline-secondary {
+  background: rgba(255,255,255,0.02);
+  color: var(--muted);
+  border-color: rgba(255,255,255,0.04);
+}
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+}
+
+/* danger button: toned down */
+.btn-danger {
+  background: linear-gradient(180deg,#c76b2a,#a65020);
+  border-color: #a65020;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(180deg,#ff6a00,#a03800);
+  border-color: #8d3100;
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+/* Table */
+.table-responsive{
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.02);
+  background: transparent;
+  margin-top:10px;
+}
+.table{
+  color:var(--text);
+  margin-bottom:0;
+  background: transparent;
+}
+.table thead th{
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  font-weight:600;
+  background:transparent;
+  color: var(--muted);
+}
+.table tbody tr{
+  transition: background .12s ease, transform .06s ease;
+  background: transparent;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+.table tbody tr:hover{
+  background: rgba(40,60,50,0.06); /* subtle, low-saturation highlight */
+  transform: translateY(-1px);
+}
+
+/* remove bottom border on last row */
+.table tbody tr:last-child,
+.table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* prevent white table backgrounds */
+.table, .table th, .table td {
+  background-color: transparent !important;
+  color: inherit !important;
+  border-color: rgba(255,255,255,0.03) !important;
+}
+
+/* Task cell */
+.table td{
+  vertical-align:middle;
+  padding:12px 16px;
+  color:var(--text);
+  white-space:nowrap;
+}
+.table td:first-child{max-width:40%; overflow:hidden; text-overflow:ellipsis}
+.table td:nth-child(2){width:160px}
+.table td:nth-child(3){width:120px}
+
+/* checkbox accent: softer orange and muted background */
+.form-check-input {
+  accent-color: var(--accent-orange);
+  background: rgba(170, 170, 170, 0.418);
+  border: 1px solid rgba(255,255,255,0.06);
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 4px;
+}
+.form-check-input:checked {
+  background-color: var(--accent-orange) !important;
+  border-color: var(--accent-orange-700) !important;
+}
+.form-check-input:focus {
+  box-shadow: 0 0 0 4px rgba(196,118,60,0.10);
+  outline: none;
+}
+
+/* Badges */
+.badge{
+  font-weight:600;
+  letter-spacing: .2px;
+  color: #071b16;
+}
+.badge.bg-success{
+  background: linear-gradient(180deg, var(--primary-green), #25a55b);
+  color: #071b16;
+}
+.badge.bg-secondary{
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+}
+
+/* Action buttons */
+td .d-flex{align-items:center}
+td .form-check-input{margin-right:10px}
+td .btn{font-size:.85rem; border-radius:8px}
+
+/* Responsive adjustments */
+@media (max-width: 768px){
+  body{padding:18px}
+  main.card{padding:16px}
+  .table td{padding:10px 12px}
+  .table td:nth-child(2){width:auto}
+  .table td:nth-child(3){width:auto}
+}
+
+/* very small screens */
+@media (max-width: 480px){
+  #controls{flex-direction:column; gap:10px}
+  #controls > div{width:100%}
+  #filters{width:100%; display:flex; justify-content:space-between}
+  td .d-flex{flex-direction:column; align-items:flex-start; gap:8px}
+  td .form-check-input{margin:0}
+  td .btn{width:100%}
+  .table td:first-child{max-width:60%}
+}
+
+/* Focus states: softer */
+:focus{outline:none}
+button:focus, .form-control:focus{
+  box-shadow: 0 0 0 6px rgba(196,118,60,0.08) !important;
+  border-color: var(--accent-orange-700) !important;
+}
+
+.small-muted{color:var(--muted);font-size:.85rem}
